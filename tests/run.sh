@@ -27,6 +27,7 @@ echo "── packaged function ──";       node tests/packaged.test.js 2>/dev
 echo "── netlify blobs ──";            node tests/blobs-integration.test.js | tail -1
 echo "── timing + background jobs ──"; node tests/timing-and-jobs.test.js 2>/dev/null | tail -1
 echo "── generate handler ──";         node tests/generate.test.js 2>/dev/null | tail -1
+echo "── read-only API ──";          node --test tests/readonly-api.core.test.mjs tests/readonly-api.app.test.mjs 2>&1 | grep -E "^# (pass|fail)"
 echo "── house-style check ──";        node tests/voice-check.test.js 2>/dev/null | tail -1
 echo "── browser ──"
 if [ -x "${CHROMIUM:-/opt/pw-browsers/chromium}" ]; then
